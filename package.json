@@ -1,0 +1,16 @@
+{
+  "name": "medhelp-uz",
+  "version": "1.0.0",
+  "description": "MedHelp Uz: tibbiy portal (frontend + Node.js + SQLite, bog‘liqliksiz backend)",
+  "main": "server/index.js",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "create-admin": "node server/create-admin.js",
+    "seed": "node server/seed-cli.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "license": "UNLICENSED"
+}

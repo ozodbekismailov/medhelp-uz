@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MedHelp Uz — Admin</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="mark" aria-hidden="true">+</span><span>MedHelp<b> Uz</b> · Admin</span></a>
+<div class="tools"><span class="small muted" id="who"></span><button class="icon-btn" id="logout" type="button" hidden>Chiqish</button></div></div></header>
+<main class="wrap" id="adm">
+  <section id="login" class="card" style="max-width:420px;margin:40px auto;display:grid;gap:12px">
+    <h1 style="font-size:1.4rem">Admin kirishi</h1>
+    <p class="muted small">Administrator hisobining telefon raqami va parolini kiriting.</p>
+    <form id="lf" style="display:grid;gap:12px">
+      <label class="fld"><span>Telefon</span><input id="lph" type="tel" autocomplete="username" placeholder="+998 90 123 45 67" required></label>
+      <label class="fld"><span>Parol</span><input id="lpw" type="password" autocomplete="current-password" required></label>
+      <div class="err" id="lerr" role="alert"></div>
+      <button class="btn" type="submit">Kirish</button>
+    </form>
+  </section>
+  <section id="panel" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-tab="tickets" aria-selected="true">Murojaatlar <span id="tbadge"></span></button>
+      <button class="tab" role="tab" data-tab="appts" aria-selected="false">Yozilishlar</button>
+      <button class="tab" role="tab" data-tab="users" aria-selected="false">Foydalanuvchilar</button>
+    </div>
+    <div id="pane"></div>
+  </section>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>

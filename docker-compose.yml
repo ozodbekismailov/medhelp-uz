@@ -1,0 +1,16 @@
+services:
+  medhelp:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      ADMIN_PHONE: ${ADMIN_PHONE:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-Administrator}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      TRUST_PROXY: "0"
+    volumes:
+      - medhelp-data:/app/data
+    restart: unless-stopped
+volumes:
+  medhelp-data:
