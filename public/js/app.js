@@ -88,7 +88,7 @@ function render(name){
   closeMenu();
   window.scrollTo(0,0);
 }
-function closeMenu(){$("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");}
+function closeMenu(){$("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");$("#menuBtn").setAttribute("aria-label","Menyuni ochish");}
 
 /* ---------- shell ---------- */
 $("#logoMark").innerHTML='<svg class="i" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M12 5v14M5 12h14"/></svg>';
@@ -113,7 +113,10 @@ function renderHeader(){
   ab.classList.toggle("primary",!ME);
 }
 renderHeader();
-$("#menuBtn").addEventListener("click",()=>{const n=$("#nav");const o=n.classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",String(o));});
+$("#menuBtn").addEventListener("click",()=>{const n=$("#nav");const o=n.classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",String(o));$("#menuBtn").setAttribute("aria-label",o?"Menyuni yopish":"Menyuni ochish");});
+document.addEventListener("click",e=>{if($("#nav").classList.contains("open")&&!e.target.closest("#nav,#menuBtn"))closeMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#nav").classList.contains("open")){closeMenu();$("#menuBtn").focus();}});
+window.addEventListener("resize",()=>{if(window.innerWidth>1340)closeMenu();});
 $("#themeBtn").addEventListener("click",()=>{
   const r=document.documentElement;
   const dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
