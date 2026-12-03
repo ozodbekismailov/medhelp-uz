@@ -23,9 +23,24 @@ const IC={
  pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>',
- warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>'
+ warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ eyeoff:'<path d="M9.9 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
 };
 const ico=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
+/* parol maydoni: ichida ko‘z tugmasi */
+const pwField=(id,label,ac,extra)=>`<div class="fld"><label for="${id}">${label}</label><div class="pwbox"><input id="${id}" type="password" autocomplete="${ac}" maxlength="128"${extra||""}><button type="button" class="eye" aria-label="Parolni ko‘rsatish" aria-pressed="false" title="Parolni ko‘rsatish">${ico("eye")}</button></div></div>`;
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".eye");if(!b)return;
+  const inp=b.parentNode.querySelector("input");if(!inp)return;
+  const show=inp.type==="password";
+  inp.type=show?"text":"password";
+  b.innerHTML=ico(show?"eyeoff":"eye");
+  b.setAttribute("aria-pressed",String(show));
+  const t=show?"Parolni yashirish":"Parolni ko‘rsatish";b.setAttribute("aria-label",t);b.title=t;
+  inp.focus();
+});
 
 /* ---------- API va katalog ---------- */
 class ApiError extends Error{constructor(status,code,message,field){super(message);this.status=status;this.code=code;this.field=field;}}
@@ -439,7 +454,7 @@ views.tekshiruv=el=>{
   el.innerHTML=`<section class="page-h"><h1>Sog‘liqni tekshirish</h1><p class="muted">Bu vositalar tashxis qo‘ymaydi, faqat qaysi shifokorga borishni tanlashga yordam beradi.</p></section>
   <div class="two">
   <section class="card" style="display:grid;gap:14px"><h2>Simptom tekshiruvi</h2>
-    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="child" style="width:auto" ${S.child?"checked":""}> Bemor 14 yoshgacha bola</label>
+    <label class="check"><input type="checkbox" id="child" ${S.child?"checked":""}><span>Bemor 14 yoshgacha bola</span></label>
     <div class="symgrid" id="syms">${SYMS.map(s=>`<button type="button" class="chip" data-s="${s.id}" aria-pressed="${S.sym.includes(s.id)}">${esc(s.t)}</button>`).join("")}</div>
     <div id="symres" aria-live="polite"></div></section>
   <section class="card" style="display:grid;gap:12px"><h2>Tana vazn indeksi (BMI)</h2>
@@ -501,23 +516,22 @@ function openAuth(mode,after,notice){
   const draw=()=>{
     const reg=mode==="register";
     $("#mBox").innerHTML=`<button class="icon-btn x" id="mClose" aria-label="Yopish">${ico("x")}</button>
-    <h2 id="mTitle">${reg?"Ro‘yxatdan o‘tish":"Hisobga kirish"}</h2>
+    <div class="auth-h"><span class="auth-ic">${ico("lock")}</span><h2 id="mTitle">${reg?"Ro‘yxatdan o‘tish":"Hisobga kirish"}</h2>
+    <p class="muted small">${reg?"Hisob yarating va shifokorga onlayn yoziling.":"Telefon raqamingiz va parolingizni kiriting."}</p></div>
     ${notice?`<p class="note small">${esc(notice)}</p>`:""}
-    <div class="tabs" role="group" aria-label="Kirish yoki ro‘yxatdan o‘tish"><button type="button" class="tab" data-m="login" aria-pressed="${!reg}">Kirish</button><button type="button" class="tab" data-m="register" aria-pressed="${reg}">Ro‘yxatdan o‘tish</button></div>
-    <form id="af" novalidate style="display:grid;gap:12px">
+    <div class="seg" role="group" aria-label="Kirish yoki ro‘yxatdan o‘tish"><button type="button" class="tab" data-m="login" aria-pressed="${!reg}">Kirish</button><button type="button" class="tab" data-m="register" aria-pressed="${reg}">Ro‘yxatdan o‘tish</button></div>
+    <form id="af" novalidate class="auth-f">
       ${reg?`<label class="fld"><span>Ism-familiya</span><input id="an" autocomplete="name" maxlength="80" placeholder="Ism Familiya"></label>`:""}
       <label class="fld"><span>Telefon raqami</span><input id="ap" type="tel" autocomplete="${reg?"tel":"username"}" inputmode="tel" maxlength="20" placeholder="+998 90 000 00 00"></label>
-      <label class="fld"><span>Parol</span><input id="aw" type="password" autocomplete="${reg?"new-password":"current-password"}" maxlength="128"></label>
-      ${reg?`<div class="muted small" style="margin-top:-6px">Kamida 8 belgi, harf va raqam bo‘lsin.</div>
-      <label class="fld"><span>Parolni takrorlang</span><input id="aw2" type="password" autocomplete="new-password" maxlength="128"></label>
+      ${pwField("aw","Parol",reg?"new-password":"current-password")}
+      ${reg?`<div class="hint">Kamida 8 belgi, harf va raqam bo‘lsin.</div>
+      ${pwField("aw2","Parolni takrorlang","new-password")}
       <label class="check"><input type="checkbox" id="ac"><span>Ism va telefon raqamim yozilish va murojaatlarni yuritish uchun saqlanishiga roziman.</span></label>`:""}
-      <label class="check"><input type="checkbox" id="ashow"><span>Parolni ko‘rsatish</span></label>
       <div class="err" id="aerr" role="alert"></div>
-      <button class="btn" type="submit" id="asub">${reg?"Ro‘yxatdan o‘tish":"Kirish"}</button>
+      <button class="btn lg" type="submit" id="asub">${reg?"Ro‘yxatdan o‘tish":"Kirish"}</button>
     </form>`;
     $("#mClose").addEventListener("click",closeModal);
-    $$(".tab",$("#mBox")).forEach(t=>t.addEventListener("click",()=>{if(busy)return;mode=t.dataset.m;draw();}));
-    $("#ashow").addEventListener("change",e=>{["aw","aw2"].forEach(i=>{const x=$("#"+i);if(x)x.type=e.target.checked?"text":"password";});});
+    $$(".seg .tab",$("#mBox")).forEach(t=>t.addEventListener("click",()=>{if(busy)return;mode=t.dataset.m;draw();}));
     $("#af").addEventListener("submit",submit);
     (reg?$("#an"):$("#ap")).focus();
   };
@@ -555,9 +569,9 @@ function openAccount(){
   ${ME.role==="admin"?'<a class="btn alt" href="/admin">Admin panelni ochish</a>':""}
   <details class="pw"><summary>Parolni o‘zgartirish</summary>
     <form id="pf" novalidate style="display:grid;gap:10px;margin-top:10px">
-      <label class="fld"><span>Joriy parol</span><input id="pwc" type="password" autocomplete="current-password" maxlength="128"></label>
-      <label class="fld"><span>Yangi parol</span><input id="pwn" type="password" autocomplete="new-password" maxlength="128"></label>
-      <label class="fld"><span>Yangi parolni takrorlang</span><input id="pwn2" type="password" autocomplete="new-password" maxlength="128"></label>
+      ${pwField("pwc","Joriy parol","current-password")}
+      ${pwField("pwn","Yangi parol","new-password")}
+      ${pwField("pwn2","Yangi parolni takrorlang","new-password")}
       <div class="err" id="pwerr" role="alert"></div><div id="pwok" class="ok-text" role="status"></div>
       <button class="btn alt" type="submit" id="pwsub">Parolni saqlash</button>
     </form></details>

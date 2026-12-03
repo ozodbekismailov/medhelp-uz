@@ -243,3 +243,53 @@ details.pw summary{cursor:pointer;font-weight:600;padding:6px 0}
   .top .icon-btn{min-width:34px;height:36px;padding:0 7px}
   .brand{font-size:1rem;min-width:0}
 }
+
+/* ---- formalar: checkbox, parol maydoni, kirish oynasi ---- */
+.fld>label{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+input,select,textarea{transition:border-color .15s,box-shadow .15s}
+
+input[type="checkbox"]{
+  -webkit-appearance:none;appearance:none;flex:none;
+  width:22px;height:22px;min-width:22px;padding:0;margin:0;
+  border:1.5px solid color-mix(in srgb,var(--muted) 65%,var(--line));border-radius:7px;
+  background:var(--surface);cursor:pointer;display:inline-grid;place-content:center;
+  transition:background .15s,border-color .15s,box-shadow .15s
+}
+input[type="checkbox"]::after{
+  content:"";width:11px;height:6px;margin-top:-2px;
+  border-left:2.5px solid var(--brand-ink);border-bottom:2.5px solid var(--brand-ink);
+  transform:rotate(-45deg) scale(0);transition:transform .15s ease-out
+}
+input[type="checkbox"]:hover{border-color:var(--brand)}
+input[type="checkbox"]:checked{background:var(--brand);border-color:var(--brand)}
+input[type="checkbox"]:checked::after{transform:rotate(-45deg) scale(1)}
+input[type="checkbox"]:focus-visible{outline:2px solid var(--focus);outline-offset:2px;box-shadow:none}
+input[type="checkbox"]:disabled{opacity:.5;cursor:not-allowed}
+.check{display:flex;gap:11px;align-items:flex-start;font-size:.9rem;line-height:1.45;cursor:pointer;
+  padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .15s,background .15s}
+.check:hover{border-color:var(--brand)}
+.check:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.check input{margin-top:1px}
+
+.pwbox{position:relative}
+.pwbox input{padding-right:46px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;
+  background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.eye:hover{background:var(--soft);color:var(--brand)}
+.eye[aria-pressed="true"]{color:var(--brand)}
+.eye svg{width:20px;height:20px}
+
+#modal .box:has(.auth-f){width:min(440px,100%);padding:26px 24px;gap:16px}
+.auth-h{display:grid;gap:4px;justify-items:start}
+.auth-ic{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin-bottom:6px}
+.auth-ic svg{width:22px;height:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--soft);border-radius:12px}
+.seg .tab{border:0;border-radius:9px;padding:9px 10px;margin:0;text-align:center;color:var(--muted)}
+.seg .tab[aria-pressed="true"]{background:var(--surface);color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.auth-f{display:grid;gap:14px}
+.auth-f .fld{min-width:0;flex:none}
+.hint{margin-top:-8px;font-size:.82rem;color:var(--muted)}
+.err:not(:empty){background:var(--danger-soft);padding:8px 12px;border-radius:10px}
+.btn.lg{padding:13px 16px;font-size:1rem}
+@media (max-width:420px){.seg .tab{font-size:.86rem;padding:9px 4px;white-space:nowrap}#modal .box:has(.auth-f){padding:22px 18px}}
